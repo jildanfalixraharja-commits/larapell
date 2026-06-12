@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Book extends Model
+{
+    use HasFactory;
+
+    // Daftarkan kolom yang boleh diisi massal
+    protected $fillable = ['category_id', 'title', 'author', 'description', 'stock'];
+
+    // Relasi: Satu buku TERMASUK DALAM satu kategori (Belongs To)
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+}
